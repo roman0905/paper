@@ -120,12 +120,32 @@ python -m pytest tests -q
 python -I scripts/ob_prepare.py RAWFC data/RAWFC
 python -I scripts/ob_prepare.py LIAR-RAW data/LIAR-RAW
 
-# 2. 全部实验（分阶段、可续跑；单卡 3090 约 4 天）
-bash scripts/ob_pipeline.sh rawfc_main liar_main ablation all_protocol
+# 2. 全部实验（分阶段、可续跑、已完成的运行自动跳过；单卡 3090 约 8 天）
+#    阶段顺序写在队列文件里，每个阶段开始时从文件中移除；touch outputs/logs/ob/STOP 可在当前阶段结束后停下
+mkdir -p outputs/logs/ob
+printf '%s\n' smoke rawfc_main liar_main rawfc_j liar_j decide ablation all_protocol sens llm2 > outputs/logs/ob/queue.txt
+nohup bash scripts/ob_queue.sh > outputs/logs/ob/queue.log 2>&1 &
 
 # 3. 汇总、制表作图、编译学位论文
 python scripts/ob_analyze.py && python scripts/ob_assets.py && make -C thesis
+python scripts/dev/ob_claims.py      # 核对论文第 4 章的定性表述与结果是否一致
 ```
+
+各阶段：`rawfc_main` / `liar_main` 为主实验（零样本、RoBERTa-large、LoRA-LLM、不带解释目标的 SIEVE）；`rawfc_j` / `liar_j` 为带解释目标的 SIEVE；`decide` 按事先写定的、只看验证集的规则（`scripts/ob_decide.py`）决定最终方法是否带解释目标，结果只写一次到 `results/ob/decision.json`；其后的 `ablation`（消融与只读证据对照）、`all_protocol`（全部报道协议下训练）、`sens`（错配概率）、`llm2`（换用 Llama-2-7B-chat，路径由 `MODEL2_PATH` 指定）都针对被选中的版本。
+
+开卷部分的主要结论（严格协议，macro-F1，多种子均值；完整结果见 `results/ob/analysis.json` 与论文第 4 章）：
+
+| | RAWFC | LIAR-RAW |
+|---|---|---|
+| LoRA-LLM，只看声明 | 52.5 | 30.0 |
+| LoRA-LLM + BM25 前 16 句证据 | 62.4 | 32.6 |
+| SIEVE | 64.3 | 33.7 |
+| 证据换成随机声明的证据：LoRA-LLM + 证据 / SIEVE | 23.1 / 50.2 | 25.8 / 26.5 |
+
+- 证据带来的提升显著；SIEVE 相对“LoRA-LLM + 证据”的提升**没有**达到显著标准，与已发表的使用开源模型的方法处于同一水平。
+- 在 RAWFC 上，直接读入检索结果的验证器在证据与声明无关时把近九成声明判为假，SIEVE 退回到接近闭卷的水平；这来自错配证据训练，在 LIAR-RAW 上没有观察到。
+- 证据打分头、读—选—判推理与解释目标对准确率的作用没有得到证实。
+- LIAR-RAW 的报道中有可能泄漏核查结论的来源（含数据集本身的副本）；仅在测试时放回它们，结果就显著高出 1.5–2.4 个点。
 
 RAWFC 与 LIAR-RAW 由其作者公开发布（Yang et al., COLING 2022），本仓库不包含数据。数据集自带的事实核查结论文本与银标证据标签只用作训练信号，不进入任何测试输入。
 
