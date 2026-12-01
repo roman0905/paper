@@ -47,10 +47,15 @@
   {\scriptsize $\mathrm{CE}\big(p_\theta(\cdot\mid c,E),\,y\big)$}\\[-1pt]
   {\scriptsize $y$：真实性等级标签}\\[-1pt]
   {\scriptsize 错配时仍为本声明的标签}};
+\node[trn, minimum width=56mm] (lexp) at (152,-65) {%
+  {\scriptsize $\lambda_{\mathrm{exp}}\,\mathcal L_{\mathrm{exp}}$（解释目标，可选）}\\[-1pt]
+  {\scriptsize 在回答之后生成核查结论片段 $\tilde r_c$}\\[-1pt]
+  {\scriptsize 错配时不计}};
 \draw[sup] ([xshift=-5mm]lev.north) -- ([xshift=0mm]read.south);
 \draw[sup] ([xshift=0mm]lce.north) -- ([xshift=-16mm]ver.south);
+\draw[sup] (lexp.north) -- (lce.south);
 \begin{scope}[on background layer]
-  \node[draw=cLine, dashed, rounded corners=3pt, inner sep=3pt, fit=(train)(lev)(lce)] (plate) {};
+  \node[draw=cLine, dashed, rounded corners=3pt, inner sep=3pt, fit=(train)(lev)(lce)(lexp)] (plate) {};
 \end{scope}
 \node[lab, anchor=south west] at ([xshift=1mm,yshift=0.3mm]plate.north west) {仅在训练时};
 \end{tikzpicture}

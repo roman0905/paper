@@ -932,7 +932,7 @@ def _leaves(obj, path):
 
 #: text macro -> the format tag it reads (see write_numbers)
 MACROS = {"pone": "pa", "ptwo": "pb", "dpone": "da", "dptwo": "db", "fthree": "fc", "ftwo": "fb", "fone": "fa",
-          "cnt": "ct", "peq": "pe"}
+          "cnt": "ct", "peq": "pe", "aptwo": "ab"}
 _USE = re.compile(r"\\(" + "|".join(MACROS) + r")\s*\{([^{}]*)\}")
 
 
@@ -969,6 +969,8 @@ def number_lines(trees, used, spaces):
             forms = {"pa": "{:.1f}".format(100 * v), "pb": "{:.2f}".format(100 * v),
                      # signed forms are for running text: a real minus sign, not a hyphen
                      "da": signed(100 * v, 1), "db": signed(100 * v, 2),
+                     # magnitude of a difference, for "lower by ..." in running text
+                     "ab": "{:.2f}".format(abs(100 * v)),
                      # a p-value with its relation sign, for use inside maths: $p\peq{...}$
                      "pe": "={:.3f}".format(v) if v >= 0.001 else "<0.001",
                      "fc": "{:.3f}".format(v), "fb": "{:.2f}".format(v), "fa": "{:.1f}".format(v),
@@ -996,6 +998,7 @@ def write_numbers(A):
         \\ptwo{...}  percentage, two decimals    \\dpone{...} / \\dptwo{...}  signed percentage
         \\fthree{...} / \\ftwo{...} / \\fone{...}  plain number    \\cnt{...}  integer with separators
         \\peq{...}  a p-value with its relation sign ("=0.043" or "<0.001"), for use inside maths
+        \\aptwo{...}  absolute value as a percentage with two decimals
 
     A path that does not exist prints a visible marker instead of nothing.  Re-run this script after
     referencing a new path in the text (see used_numbers).

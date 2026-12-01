@@ -1,0 +1,38 @@
+{
+ "decided_at": "2026-11-30 03:30:26",
+ "final": "sieve-j",
+ "n_val": {
+  "LIAR-RAW": 1274,
+  "RAWFC": 200
+ },
+ "rule": "adopt the explanation target iff the validation macro-F1 difference (sieve-j minus sieve; selected checkpoints; seeds common to both), averaged over the two datasets with weights proportional to their number of validation claims, is positive",
+ "score": 0.0006214942034704127,
+ "seeds": {
+  "LIAR-RAW": [
+   1,
+   2,
+   3
+  ],
+  "RAWFC": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "val_delta": {
+  "LIAR-RAW": -0.0002998014974924246,
+  "RAWFC": 0.0064901478186036865
+ },
+ "val_macf1": {
+  "LIAR-RAW": {
+   "sieve": 0.33785225094211296,
+   "sieve-j": 0.33755244944462054
+  },
+  "RAWFC": {
+   "sieve": 0.6521668581725488,
+   "sieve-j": 0.6586570059911525
+  }
+ }
+}

@@ -1,13 +1,25 @@
 %中文摘要
 \begin{abstract}
-（待全部实验完成后撰写）
+大语言模型（LLM）为虚假新闻检测提供了新的手段，但它的判断在多大程度上可靠、应当怎样使用，仍不清楚。本文沿不引入外部信息的“闭卷”检测与依据检索证据的“开卷”验证两条路线，研究基于 LLM 的虚假新闻检测方法，并着重检验这些方法的有效性究竟来自何处。
 
-\keywords{虚假新闻检测；大语言模型；事实核查；证据检索；多示例学习}
+在闭卷条件下，本文提出声明级论证裁决方法 \method{}：由 LLM 把新闻分解为若干声明并给出正反两方面的论证，再由一个多示例学习的裁决器在声明粒度上决定采信哪些分析。在 Weibo21 与 GossipCop 上，本文在统一 LLM、统一超参数搜索与多个随机种子的条件下，把它与已有的大小模型协同方法及直接微调的 LLM 做了比较，并构造了风格改写与单句事实篡改两个受控测试集。结果表明：\method{} 与已有方法持平，低于直接微调的 LLM；这类方法中决定“是否采信 LLM”的机制学到的实际上是对标签的预测；包括 LLM 自身判断在内的闭卷检测器主要依赖文风，对事实层面的改动几乎没有反应。
+
+在开卷条件下，本文首先对 RAWFC 与 LIAR-RAW 的原始报道做了来源审计，发现分别有 \pone{R/audit/total/claims_any_share}\% 与 \pone{L/audit/total/claims_any_share}\% 的声明带有可能泄漏核查结论的报道，LIAR-RAW 的报道中还混有数据集本身的副本，据此定义了去除这些报道的严格评测协议。其次提出证据自筛选验证方法 \ours{}：一个 LoRA 微调的 7B 级 LLM 在判断真伪的同时为每个证据句打分，训练时对证据重采样并混入与声明不匹配的证据，推理时先读、再选、后判，并给出证据可用性得分。严格协议下，检索到的证据使微调 LLM 的 macro-F1 在 RAWFC 上由 \pone{R/strict/methods/lora_closed/test/macf1/mean} 提高到 \pone{R/strict/methods/lora_ev/test/macf1/mean}，在 LIAR-RAW 上由 \pone{L/strict/methods/lora_closed/test/macf1/mean} 提高到 \pone{L/strict/methods/lora_ev/test/macf1/mean}；\ours{} 为 \pone{R/strict/methods/ours/test/macf1/mean} 与 \pone{L/strict/methods/ours/test/macf1/mean}，与直接读入检索结果的验证器没有显著差别，与已发表的使用开源模型的方法处于同一水平。两者的差别出现在证据不可用时：在 RAWFC 上把证据换成其他声明的证据后，直接读入检索结果的验证器把近九成的声明判为假，macro-F1 降到 \pone{R/strict/compare/lora_ev@swap_vs_own/a}，\ours{} 则保持在 \pone{R/strict/compare/ours@swap_vs_own/a}，接近不看证据的水平；这一稳健性来自错配证据训练，在 LIAR-RAW 上没有观察到。在 LIAR-RAW 上，仅在测试时放回被去除的报道，就使结果显著提高 1.5 到 2.4 个点，超过了本文各项方法设计带来的差别。
+
+本文的结论是：在闭卷条件下，把 LLM 的分析做得更细并不能改变检测器依赖文风这一事实；引入证据确有帮助，但在现有数据集上，证据来源与随机波动对结果的影响同方法之间的差距处于同一量级，评测应当控制证据泄漏、报告多个随机种子，并考察证据受控条件下的行为。
+
+\keywords{虚假新闻检测；大语言模型；事实核查；证据检索；证据泄漏；多示例学习}
 \end{abstract}
 
 %英文摘要
 \begin{enabstract}
-(To be written.)
+Large language models (LLMs) offer new means for fake news detection, yet how far their judgements can be trusted and how they should be used remains unclear. This thesis studies LLM-based fake news detection along two lines, closed-book detection without external information and open-book verification with retrieved evidence, and examines where the effectiveness of such methods actually comes from.
 
-\enkeywords{Fake news detection; Large language models; Fact-checking; Evidence retrieval; Multiple instance learning}
+For the closed-book setting, we propose CLARA, a claim-level argument adjudication method: an LLM decomposes a news item into claims and argues for and against each of them, and a multiple-instance adjudicator decides at claim level which analyses to trust. On Weibo21 and GossipCop, with the same LLM, the same hyper-parameter search and several random seeds for all methods, we compare it with existing LLM--small-model collaboration methods and with a directly fine-tuned LLM, and we build two controlled test sets, style rewriting and single-sentence fact tampering. CLARA is on a par with existing methods and below the fine-tuned LLM; the mechanisms that are meant to decide whether the LLM should be trusted in fact learn to predict the label; and all closed-book detectors, including the LLM's own judgement, rely mainly on writing style and hardly react to changes of facts.
+
+For the open-book setting, we first audit the sources of the raw reports of RAWFC and LIAR-RAW. \pone{R/audit/total/claims_any_share}\% and \pone{L/audit/total/claims_any_share}\% of the claims come with reports that may leak the fact-checking verdict, and the reports of LIAR-RAW contain copies of the benchmark itself; we define a strict protocol that removes these reports. We then propose SIEVE, a selective evidence verifier: a LoRA-tuned 7B LLM scores every evidence sentence in the same forward pass in which it predicts the veracity level; evidence is re-sampled during training and mixed with evidence that does not belong to the claim; at inference the verifier reads the candidate pool, selects the best-scored sentences and then decides, and it reports a claim-level evidence usability score. Under the strict protocol, retrieved evidence raises the macro-F1 of the fine-tuned LLM from \pone{R/strict/methods/lora_closed/test/macf1/mean} to \pone{R/strict/methods/lora_ev/test/macf1/mean} on RAWFC and from \pone{L/strict/methods/lora_closed/test/macf1/mean} to \pone{L/strict/methods/lora_ev/test/macf1/mean} on LIAR-RAW. SIEVE reaches \pone{R/strict/methods/ours/test/macf1/mean} and \pone{L/strict/methods/ours/test/macf1/mean}, which is not significantly different from the verifier that reads the retrieved sentences directly and is at the level of published methods built on open models. The two differ when the evidence is unusable: on RAWFC, given the evidence of another claim, the plain verifier calls close to nine in ten claims false and its macro-F1 falls to \pone{R/strict/compare/lora_ev@swap_vs_own/a}, whereas SIEVE stays at \pone{R/strict/compare/ours@swap_vs_own/a}, close to a verifier that reads no evidence. This robustness comes from training with mismatched evidence and is not observed on LIAR-RAW. On LIAR-RAW, merely putting the removed reports back at test time raises the results significantly, by 1.5 to 2.4 points, which is more than any of our design choices contributes.
+
+We conclude that, without external information, a finer-grained use of LLM analyses does not change the fact that detectors rely on style; evidence does help, but on the existing benchmarks the effects of evidence sources and random variation are as large as the gaps between methods. Evaluation should therefore control evidence leakage, report several random seeds, and examine behaviour under controlled evidence.
+
+\enkeywords{Fake news detection; Large language models; Fact-checking; Evidence retrieval; Evidence leakage; Multiple instance learning}
 \end{enabstract}

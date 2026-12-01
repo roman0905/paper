@@ -354,7 +354,7 @@ def tab_ablation(A):
         raise KeyError("ablation")
     expl = ab.get("explain_row")
     rows = [("ours", r"\ours{}（完整）"), ("noswap", "去掉错配证据训练"), ("nosample", "去掉训练证据的重采样"),
-            ("nohead", "去掉证据打分头（单遍推理）"), ("lora_ev", "三者都去掉（LoRA-LLM + 证据）")]
+            ("nohead", "去掉证据打分头（单遍推理）"), ("lora_ev", "全部去掉（LoRA-LLM + 证据）")]
     if expl == "sieve":
         rows.insert(4, ("sieve", "去掉解释目标"))
     elif expl == "sievej":

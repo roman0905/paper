@@ -24,7 +24,7 @@
 
 \textbf{微调的 LLM 比编码器更能用好证据。}RoBERTa-large 读入同样的证据后，在 RAWFC 上提高了 \ptwo{R/strict/compare/slm_ev_vs_slm_closed/diff_mean} 个点。这一差值通过了对测试样本的检验，没有通过对种子的检验（$p_{\text{种子}}\peq{R/strict/compare/slm_ev_vs_slm_closed/welch_p}$），因为只读声明的 RoBERTa-large 在种子间的标准差高达 \ptwo{R/strict/methods/slm_closed/test/macf1/std} 个点。在 LIAR-RAW 上它没有从证据中得到任何提升（\ptwo{L/strict/methods/slm_closed/test/macf1/mean} 与 \ptwo{L/strict/methods/slm_ev/test/macf1/mean}）。读入证据的 LoRA-LLM 在两个数据集上都高于读入同样证据的 RoBERTa-large（\dptwo{R/strict/compare/lora_ev_vs_slm_ev/diff_mean} 与 \dptwo{L/strict/compare/lora_ev_vs_slm_ev/diff_mean} 个点）：LIAR-RAW 上的差异显著，RAWFC 上的差异没有通过对测试样本的检验（$p_{\text{样本}}\peq{R/strict/compare/lora_ev_vs_slm_ev/bootstrap/p}$）。编码器 512 个词元的输入上限不是主要原因：按 RoBERTa 的分词，一条声明的 16 句证据中平均有 \pone{T/datasets/RAWFC/sentences_fit_share}\%（RAWFC）与 \pone{T/datasets/LIAR-RAW/sentences_fit_share}\%（LIAR-RAW）能够完整读入。
 
-\textbf{在标准测试集上，\ours{} 与 LoRA-LLM + 证据没有可靠的差别。}\ours{} 在两个数据集上的 macro-F1 为 \ptwo{R/strict/methods/ours/test/macf1/mean} 与 \ptwo{L/strict/methods/ours/test/macf1/mean}，比 LoRA-LLM + 证据高 \ptwo{R/strict/compare/ours_vs_lora_ev/diff_mean} 与 \ptwo{L/strict/compare/ours_vs_lora_ev/diff_mean} 个点。RAWFC 上的差值通过了对种子的检验（两种方法在种子间都很稳定），但没有通过对测试样本的检验（$p_{\text{样本}}\peq{R/strict/compare/ours_vs_lora_ev/bootstrap/p}$）；LIAR-RAW 上的差值更小（$p_{\text{样本}}\peq{L/strict/compare/ours_vs_lora_ev/bootstrap/p}$）。因此，就标准测试集上的准确性而言，不能认为 \ours{} 优于直接读入检索结果的 LoRA-LLM。两者的差别在别处：证据不可用时它们的行为完全不同（\ref{sec:ob-robust}~节），\ours{} 还给出了可以用来判断证据是否可用的得分（\ref{sec:ob-evidence}~节）。
+\textbf{在标准测试集上，\ours{} 相对 LoRA-LLM + 证据的提升没有达到显著标准。}\ours{} 在两个数据集上的 macro-F1 为 \ptwo{R/strict/methods/ours/test/macf1/mean} 与 \ptwo{L/strict/methods/ours/test/macf1/mean}，都是本章各方法中最高的，比 LoRA-LLM + 证据高 \ptwo{R/strict/compare/ours_vs_lora_ev/diff_mean} 与 \ptwo{L/strict/compare/ours_vs_lora_ev/diff_mean} 个点。两个差值都通过了对种子的检验（$p_{\text{种子}}\peq{R/strict/compare/ours_vs_lora_ev/welch_p}$ 与 $\peq{L/strict/compare/ours_vs_lora_ev/welch_p}$，两种方法在种子间都很稳定），但都没有通过对测试样本的检验（$p_{\text{样本}}\peq{R/strict/compare/ours_vs_lora_ev/bootstrap/p}$ 与 $\peq{L/strict/compare/ours_vs_lora_ev/bootstrap/p}$）。也就是说，换一批随机种子，\ours{} 大概率仍然略高；换一批测试声明，则未必。按本文的标准，不能认为 \ours{} 在标准测试集上的准确性优于直接读入检索结果的 LoRA-LLM。两者可以确认的差别在别处：证据不可用时它们的行为不同（\ref{sec:ob-robust}~节），\ours{} 的置信度校准得更好，并且给出了可以用来判断证据是否可用的得分（\ref{sec:ob-evidence}~节）。
 
 \subsection{与已发表结果的对照}\label{sec:ob-published}
 
@@ -39,7 +39,7 @@
 
 在严格协议下，\ours{} 在 RAWFC 上的 macro-F1（\ptwo{R/strict/methods/ours/test/macf1/mean}）与 DeReC（\ftwo{P/qazi2025derec/rawfc/f1}）、G-Defense（\ftwo{P/wang2026gdefense/rawfc/f1}）处于同一水平，高于 L-Defense（\ftwo{P/wang2024ldefense/rawfc/f1}），低于调用 GPT-3.5 或 GPT-4o 的 FACETS（\ftwo{P/nguyen2025facets/rawfc/f1}）与 DelphiAgent（\ftwo{P/xiong2025delphiagent/rawfc/f1}）。在 LIAR-RAW 上（\ptwo{L/strict/methods/ours/test/macf1/mean}）与 DeReC（\ftwo{P/qazi2025derec/liar/f1}）相当，高于 L-Defense（\ftwo{P/wang2024ldefense/liar/f1}）与 G-Defense（\ftwo{P/wang2026gdefense/liar/f1}），低于 FACETS（\ftwo{P/nguyen2025facets/liar/f1}）。KG-CRAFT 报告的数值远高于其余全部方法，在 LIAR-RAW 上高出约 40 个点；我们没有见到其他工作复现这一结果，这里列出，但不把它作为比较对象。
 
-\pending{全部报道协议下训练的结果，以及与已发表数值在同一协议下的对照}
+已发表数值是在全部报道下得到的。在同一协议下训练并测试时，\ours{} 在 LIAR-RAW 上为 \ptwo{L/all/methods/ours/test/macf1/mean}，高于表中除 KG-CRAFT 以外的全部已发表数值；在 RAWFC 上为 \ptwo{R/all/methods/ours/test/macf1/mean}，没有高于严格协议下的结果。LIAR-RAW 上多出来的这 3 个多点恰恰说明了问题所在：它主要来自那些被标记的报道（\ref{sec:ob-leak}~节），不应被理解为方法的优势。
 
 需要说明两点。第一，本章没有在标准准确率上超过已发表的最好结果，这也不是本章的目标；本章关心的是这些数值没有反映的两件事——证据来源对结果的影响（\ref{sec:ob-leak}~节）与证据不可用时模型的行为（\ref{sec:ob-robust}~节）。第二，表中使用 GPT 系列模型的方法需要为每条声明调用商用接口生成解释或进行多轮推理；本章的全部方法只用一个 7B 的开源模型，训练与推理都在单张 24GB 显存的显卡上完成。
 
@@ -55,25 +55,30 @@
 \subsubsection{测试时放回被标记的报道}
 表~\ref{tab:ob-protocol} 把严格协议下训练的模型分别在两种协议下测试。这些模型在训练中从未见过被标记的报道，两列之间的差别只来自测试时多出来的那些报道。
 
-在 LIAR-RAW 上，放回被标记的报道后，LoRA-LLM + 证据的 macro-F1 由 \ptwo{L/strict/compare/lora_ev@all_vs_own/b} 升到 \ptwo{L/strict/compare/lora_ev@all_vs_own/a}，\ours{} 由 \ptwo{L/strict/compare/ours@all_vs_own/b} 升到 \ptwo{L/strict/compare/ours@all_vs_own/a}。提升全部来自含被标记报道的那部分声明：\ours{} 在这 \cnt{L/strict/leak/n/any} 条声明上的准确率由 \ptwo{L/strict/leak/methods/ours/any/own/acc}\% 升到 \ptwo{L/strict/leak/methods/ours/any/other/acc}\%，在其余声明上不变（两种协议下它们的候选池相同）。也就是说，仅仅在测试时多读入占总数不到 3\% 的报道，LIAR-RAW 上的结果就高出 2 个点以上，这与 \ours{} 相对于 LoRA-LLM + 证据、乃至表~\ref{tab:ob-published} 中许多方法彼此之间的差距处于同一量级。RoBERTa-large 与零样本 LLM 也有上升，幅度较小。
+在 LIAR-RAW 上，放回被标记的报道后，LoRA-LLM + 证据的 macro-F1 由 \ptwo{L/strict/compare/lora_ev@all_vs_own/b} 升到 \ptwo{L/strict/compare/lora_ev@all_vs_own/a}，\ours{} 由 \ptwo{L/strict/compare/ours@all_vs_own/b} 升到 \ptwo{L/strict/compare/ours@all_vs_own/a}，两个差异都显著。提升全部来自含被标记报道的那部分声明：\ours{} 在这 \cnt{L/strict/leak/n/any} 条声明上的准确率由 \ptwo{L/strict/leak/methods/ours/any/own/acc}\% 升到 \ptwo{L/strict/leak/methods/ours/any/other/acc}\%，在其余声明上不变（两种协议下它们的候选池相同）。其中带有数据托管站点报道的 \cnt{L/strict/leak/n/dump} 条声明上，准确率由 \ptwo{L/strict/leak/methods/ours/dump/own/acc}\% 升到 \ptwo{L/strict/leak/methods/ours/dump/other/acc}\%。也就是说，仅仅在测试时多读入占总数不到 3\% 的报道，LIAR-RAW 上的结果就高出 1.5 到 2.4 个点，这比 \ours{} 相对于 LoRA-LLM + 证据的提升还大，与表~\ref{tab:ob-published} 中许多方法彼此之间的差距处于同一量级。RoBERTa-large 与零样本 LLM 也有上升，幅度较小。
 
 在 RAWFC 上，被标记的报道只涉及 \cnt{R/strict/leak/n/any} 条测试声明，放回之后各方法的变化都在 1 个点上下，没有达到显著水平。
 
 \subsubsection{训练时也使用被标记的报道}
-\pending{全部报道协议下训练的模型（表~\ref{tab:ob-cross}）}
 
 \begin{table}[htbp]
 \centering\small
 \caption{\ours{} 在两种协议下训练与测试的结果（macro-F1，\%）}\label{tab:ob-cross}
 \fittable{gen/ob_tables/cross.tex}
-\note{相同随机种子的模型。“含被标记报道”与“不含被标记报道”的含义同表~\ref{tab:ob-protocol}。$^{*}$ 表示与“严格协议下训练、严格测试”的结果差异显著。}
+\note{相同随机种子的模型（3 个）。“含被标记报道”与“不含被标记报道”的含义同表~\ref{tab:ob-protocol}。$^{*}$ 表示与“严格协议下训练、严格测试”的结果差异显著。}
 \end{table}
 
+表~\ref{tab:ob-cross} 进一步让模型在训练时也读入被标记的报道，这正是已有工作的通行设置。在 LIAR-RAW 上，\ours{} 的 macro-F1 达到 \ptwo{L/cross_protocol/ours/all_all_vs_strict_strict/a}，比严格协议下高 \ptwo{L/cross_protocol/ours/all_all_vs_strict_strict/diff_mean} 个点，差异显著；在含被标记报道的声明上，macro-F1 由 \ptwo{L/cross_protocol/ours/all_all_vs_strict_strict@any/b} 升到 \ptwo{L/cross_protocol/ours/all_all_vs_strict_strict@any/a}。模型在训练中见过这类报道之后，比只在测试时遇到它们更会利用它们。
+
+有一个现象我们没有预料到，也没有完全弄清：用全部报道训练的模型，即使测试时只给未被标记的报道，也比严格协议下训练的模型高 \ptwo{L/cross_protocol/ours/all_strict_vs_strict_strict/diff_mean} 个点（\ptwo{L/cross_protocol/ours/all_strict_vs_strict_strict/a} 对 \ptwo{L/cross_protocol/ours/all_strict_vs_strict_strict/b}）。一种可能是，被标记的报道在训练中提供了与标签更一致的证据，使模型学到了更好的声明与证据的比对；另一种可能是，审计规则漏掉的泄漏报道在全部报道下训练的模型那里得到了更充分的利用。现有实验不能区分这两种解释。
+
+在 RAWFC 上，用全部报道训练没有带来提升（\ptwo{R/cross_protocol/ours/all_all_vs_strict_strict/a} 对 \ptwo{R/cross_protocol/ours/all_all_vs_strict_strict/b}，差异不显著），与该数据集中被标记报道很少是一致的。
+
 \subsubsection{只读证据的对照}
-\pending{只读证据的对照（隐去声明文本）在两种协议下的结果}
+在 RAWFC 上，隐去声明文本、只读 BM25 前 16 句证据的 LoRA-LLM 的 macro-F1 为 \ptwo{R/strict/methods/noclaim/test/macf1/mean}（3 个种子），在全部报道下测试时为 \ptwo{R/strict/methods/noclaim/test@all/macf1/mean}。它显著低于同时读入声明与证据的 LoRA-LLM（相差 \dptwo{R/strict/compare/noclaim_vs_lora_ev/diff_mean} 个点），说明模型的判断确实依赖声明与证据之间的比对，而不只是证据本身的特征。但它与只读声明的闭卷 LoRA-LLM（\ptwo{R/strict/methods/lora_closed/test/macf1/mean}）处于同一水平，远高于三分类的随机水平：不看声明，仅凭检索到的报道就能在相当程度上猜出声明的等级。这提醒我们，这些报道本身携带着与标签相关的信息——围绕虚假声明的报道与围绕真实声明的报道，在来源与措辞上并不相同——严格协议去掉的只是其中最直接的一种。
 
 \subsubsection{小结}
-已有工作在这两个数据集上报告的数值都是在全部报道下得到的。上面的结果表明，其中有一部分来自那些转述了核查结论、甚至直接印有标签的报道；这一部分的大小在 LIAR-RAW 上足以改变方法之间的排序。我们建议在这两个数据集上同时报告两种协议下的结果。
+已有工作在这两个数据集上报告的数值都是在全部报道下得到的。上面的结果表明，在 LIAR-RAW 上，其中有一部分来自那些转述了核查结论、甚至直接印有标签的报道，这一部分的大小足以改变方法之间的排序。我们建议在这两个数据集上同时报告两种协议下的结果。
 
 \subsection{证据不可用时的行为}\label{sec:ob-robust}
 
@@ -102,13 +107,13 @@
 
 \textbf{直接读入检索结果的验证器会被错配的证据带偏，而且置信度很高。}在 RAWFC 上，把候选池换成随机声明的句子后，LoRA-LLM + 证据的 macro-F1 由 \ptwo{R/strict/compare/lora_ev@swap_vs_own/b} 降到 \ptwo{R/strict/compare/lora_ev@swap_vs_own/a}，换成相近声明的句子时为 \ptwo{R/strict/compare/lora_ev@nearswap_vs_own/a}，远低于完全不看证据的闭卷 LoRA-LLM（相差 \dptwo{R/strict/compare/lora_ev@swap_vs_lora_closed/diff_mean} 与 \dptwo{R/strict/compare/lora_ev@nearswap_vs_lora_closed/diff_mean} 个点）。表~\ref{tab:ob-behaviour} 显示了它是怎样出错的：证据来自随机声明时，它把 \pone{R/strict/methods/lora_ev/low_share/swap}\% 的声明判为最低等级“假”（测试集中这一类只占 \pone{R/label_share/test/0}\%），平均置信度不降反升，由 \ftwo{R/strict/methods/lora_ev/extra/own_conf/mean} 升到 \ftwo{R/strict/methods/lora_ev/extra/swap_conf/mean}。换言之，模型把“这些材料不支持这条声明”读成了“这条声明是假的”。数据集中没有“证据不足”这一类别，训练时证据又总是属于声明自己，模型没有机会学到两者的区别。零样本 LLM 的表现相同，此时它把 \pone{R/strict/methods/zs_ev/low_share/swap}\% 的声明判为“假”；RoBERTa-large 的下降幅度略小（\ptwo{R/strict/compare/slm_ev@swap_vs_own/a}），但也远低于它只读声明的版本（\ptwo{R/strict/methods/slm_closed/test/macf1/mean}）。
 
-\textbf{\ours{} 在错配证据下明显更好，但没有完全退回到闭卷水平。}同样的条件下，\ours{} 在 RAWFC 上为 \ptwo{R/strict/compare/ours@swap_vs_own/a}（随机声明）与 \ptwo{R/strict/compare/ours@nearswap_vs_own/a}（相近声明），比 LoRA-LLM + 证据高 \ptwo{R/strict/compare/ours_vs_lora_ev@swap/diff_mean} 与 \ptwo{R/strict/compare/ours_vs_lora_ev@nearswap/diff_mean} 个点，两个差异按两种检验都显著（表~\ref{tab:ob-sig}）。证据来自随机声明时，它判为“假”的比例为 \pone{R/strict/methods/ours/low_share/swap}\%，平均置信度由 \ftwo{R/strict/methods/ours/extra/own_conf/mean} 降到 \ftwo{R/strict/methods/ours/extra/swap_conf/mean}：模型没有一边倒地判假，也表现出了应有的不确定。
+\textbf{在 RAWFC 上，\ours{} 在错配证据下退回到接近闭卷的水平。}同样的条件下，\ours{} 为 \ptwo{R/strict/compare/ours@swap_vs_own/a}（随机声明）与 \ptwo{R/strict/compare/ours@nearswap_vs_own/a}（相近声明），比 LoRA-LLM + 证据高 \ptwo{R/strict/compare/ours_vs_lora_ev@swap/diff_mean} 与 \ptwo{R/strict/compare/ours_vs_lora_ev@nearswap/diff_mean} 个点，两个差异按两种检验都显著（表~\ref{tab:ob-sig}）。证据来自随机声明时，它判为“假”的比例为 \pone{R/strict/methods/ours/low_share/swap}\%，平均置信度由 \ftwo{R/strict/methods/ours/extra/own_conf/mean} 降到 \ftwo{R/strict/methods/ours/extra/swap_conf/mean}：模型没有一边倒地判假，也表现出了应有的不确定。
 
-不过，\ours{} 与闭卷 LoRA-LLM 之间仍有差距（\dptwo{R/strict/compare/ours@swap_vs_lora_closed/diff_mean} 与 \dptwo{R/strict/compare/ours@nearswap_vs_lora_closed/diff_mean} 个点）。这一差距通过了对测试样本的检验，没有通过对种子的检验：不同种子的模型在错配证据下的表现相差很大，证据来自随机声明时，5 个种子的 macro-F1 在 \ptwo{R/strict/methods/ours/test@swap/macf1/min} 到 \ptwo{R/strict/methods/ours/test@swap/macf1/max} 之间，证据来自相近声明时在 \ptwo{R/strict/methods/ours/test@nearswap/macf1/min} 到 \ptwo{R/strict/methods/ours/test@nearswap/macf1/max} 之间，有的种子达到了闭卷水平，有的低十几个点。完全不给证据时（“无证据”一列）情况相同，\ours{} 为 \ptwo{R/strict/methods/ours/test@closed/macf1/mean}：RAWFC 的每条训练声明都有候选句，模型在训练中没有见过空的证据列表。错配证据训练的目标是让模型在证据无关时退回到只凭声明的判断，这一目标在 RAWFC 上只是部分达到；\ref{sec:ob-gate}~节考察用可用性得分显式地回退能否补上这一差距。
+与闭卷 LoRA-LLM 相比，\ours{} 在这两种条件下数值上仍低 \aptwo{R/strict/compare/ours@swap_vs_lora_closed/diff_mean} 与 \aptwo{R/strict/compare/ours@nearswap_vs_lora_closed/diff_mean} 个点，两种检验都没有显示出显著差异（随机声明：$p_{\text{样本}}\peq{R/strict/compare/ours@swap_vs_lora_closed/bootstrap/p}$，$p_{\text{种子}}\peq{R/strict/compare/ours@swap_vs_lora_closed/welch_p}$）。不显著不等于没有差距：不同种子的模型在错配证据下的表现相差不小，证据来自随机声明时 5 个种子的 macro-F1 在 \ptwo{R/strict/methods/ours/test@swap/macf1/min} 到 \ptwo{R/strict/methods/ours/test@swap/macf1/max} 之间，证据来自相近声明时在 \ptwo{R/strict/methods/ours/test@nearswap/macf1/min} 到 \ptwo{R/strict/methods/ours/test@nearswap/macf1/max} 之间，有的种子达到了闭卷水平，有的低近十个点。完全不给证据时（“无证据”一列）\ours{} 为 \ptwo{R/strict/methods/ours/test@closed/macf1/mean}，显著低于闭卷 LoRA-LLM：RAWFC 的每条训练声明都有候选句，模型在训练中没有见过空的证据列表，这种输入对它而言是分布之外的。\ref{sec:ob-gate}~节考察用可用性得分显式地回退能否补上这些差距。
 
-在 LIAR-RAW 上，各方法在错配证据下的下降幅度小得多，因为证据本来带来的提升就小。证据来自随机声明时，LoRA-LLM + 证据为 \ptwo{L/strict/compare/lora_ev@swap_vs_own/a}（同一子集上原始输入为 \ptwo{L/strict/compare/lora_ev@swap_vs_own/b}），\ours{} 为 \ptwo{L/strict/compare/ours@swap_vs_own/a}（原始输入为 \ptwo{L/strict/compare/ours@swap_vs_own/b}），闭卷 LoRA-LLM 在这一子集上为 \ptwo{L/strict/compare/ours@swap_vs_lora_closed/b}。\pending{LIAR-RAW 三个种子的显著性结论}
+\textbf{在 LIAR-RAW 上，错配证据训练没有带来可以测出的收益。}该数据集上各方法在错配证据下的下降幅度本来就小得多，因为证据带来的提升就小，直接读入检索结果的验证器也没有出现一边倒的预测。证据来自随机声明时，LoRA-LLM + 证据为 \ptwo{L/strict/compare/lora_ev@swap_vs_own/a}（同一子集上原始输入为 \ptwo{L/strict/compare/lora_ev@swap_vs_own/b}），\ours{} 为 \ptwo{L/strict/compare/ours@swap_vs_own/a}（原始输入为 \ptwo{L/strict/compare/ours@swap_vs_own/b}）；证据来自相近声明时两者为 \ptwo{L/strict/compare/lora_ev@nearswap_vs_own/a} 与 \ptwo{L/strict/compare/ours@nearswap_vs_own/a}。两种方法之间没有差别，也都比这一子集上的闭卷 LoRA-LLM（\ptwo{L/strict/compare/ours@swap_vs_lora_closed/b}）低 2 个点左右。因此，“错配证据训练使验证器在证据无关时退回闭卷判断”这一结论只在 RAWFC 上成立。
 
-\textbf{部分错配与检索质量下降的影响较小。}候选池中混入一半外来句子时，\ours{} 在两个数据集上都不受影响（RAWFC 上 \ptwo{R/strict/compare/ours@halfswap_vs_own/a} 对 \ptwo{R/strict/compare/ours@halfswap_vs_own/b}，LIAR-RAW 上 \ptwo{L/strict/compare/ours@halfswap_vs_own/a} 对 \ptwo{L/strict/compare/ours@halfswap_vs_own/b}）：打分头把大部分外来句子排除在选出的证据之外（\ref{sec:ob-evidence}~节）。LoRA-LLM + 证据此时读入的 16 句中有一半是外来的，它在 RAWFC 上几乎不受影响，在 LIAR-RAW 上变化 \dptwo{L/strict/compare/lora_ev@halfswap_vs_own/diff_mean} 个点；RoBERTa-large 在 RAWFC 上变化 \dptwo{R/strict/compare/slm_ev@halfswap_vs_own/diff_mean} 个点。去掉 BM25 排在最前面的 16 句后，两个 LoRA 验证器在 RAWFC 上各下降 2 到 3 个点，仍明显高于闭卷模型：RAWFC 的候选池中银标证据充足，排名靠后的句子同样有用。
+\textbf{部分错配与检索质量下降的影响较小。}候选池中混入一半外来句子时，\ours{} 在 RAWFC 上不受影响（\ptwo{R/strict/compare/ours@halfswap_vs_own/a} 对 \ptwo{R/strict/compare/ours@halfswap_vs_own/b}），在 LIAR-RAW 上变化 \dptwo{L/strict/compare/ours@halfswap_vs_own/diff_mean} 个点，未达显著水平；打分头把大部分外来句子排除在选出的证据之外（\ref{sec:ob-evidence}~节）。LoRA-LLM + 证据此时读入的 16 句中有一半是外来的，它在两个数据集上的变化同样在 1 个点以内；RoBERTa-large 在 RAWFC 上变化 \dptwo{R/strict/compare/slm_ev@halfswap_vs_own/diff_mean} 个点。可见对 LoRA 微调的验证器而言，只要输入中还有一半属于该声明的证据，判断就基本不受影响，真正的问题出现在整个候选池都不属于该声明的时候。去掉 BM25 排在最前面的 16 句后，两个 LoRA 验证器在 RAWFC 上下降 1 到 3 个点，仍显著高于闭卷模型：RAWFC 的候选池中银标证据充足，排名靠后的句子同样有用。
 
 \textbf{\ours{} 的置信度校准得更好。}在原始输入下，\ours{} 在 RAWFC 上的期望校准误差为 \fthree{R/strict/methods/ours/test/ece/mean}，LoRA-LLM + 证据为 \fthree{R/strict/methods/lora_ev/test/ece/mean}；后者的平均置信度（\ftwo{R/strict/methods/lora_ev/extra/own_conf/mean}）远高于它的准确率（\ptwo{R/strict/methods/lora_ev/test/acc/mean}\%）。LIAR-RAW 上两者为 \fthree{L/strict/methods/ours/test/ece/mean} 与 \fthree{L/strict/methods/lora_ev/test/ece/mean}。训练中混入证据与声明无关、因而只能凭声明作答的样本，并在每一轮更换证据，使模型不那么容易对训练样本过度自信。
 
@@ -138,10 +143,10 @@
 其三，声明级的可用性得分能够识别整个候选池不属于这条声明的情形。它区分“本声明的证据”与“随机声明的证据”的 AUC 在 RAWFC 上为 \fthree{R/strict/methods/ours/extra/auc_usable/mean}，在 LIAR-RAW 上为 \fthree{L/strict/methods/ours/extra/auc_usable/mean}；对更难的“相近声明的证据”，两个数据集上为 \fthree{R/strict/methods/ours/extra/auc_usable_near/mean} 与 \fthree{L/strict/methods/ours/extra/auc_usable_near/mean}。LIAR-RAW 上后一个数值明显更低：该数据集的声明集中于美国政治，文本相近的两条声明往往谈论同一人物或同一议题，为其中一条检索到的报道对另一条也有一定的相关性，仅凭“是否相关”难以把它们分开。这正是 \ref{sec:ob-train}~节预计的局限。
 
 \subsubsection{读—选—判是否优于单遍推理}
-表~\ref{tab:ob-infer} 对同一组模型参数比较了不同的推理方式。对 \ours{}，读—选—判比只读 BM25 前 16 句的单遍推理高 \ptwo{R/strict/compare/ours_vs_ours@bm25/diff_mean}（RAWFC）与 \ptwo{L/strict/compare/ours_vs_ours@bm25/diff_mean}（LIAR-RAW）个点，但两个差值都没有达到显著水平；把读入候选池的各次预测直接取平均、不做选择，结果与读—选—判相当。对没有打分头的 LoRA-LLM + 证据，读完候选池取平均同样只带来不到 1 个点的变化。因此，现有结果不足以说明“由模型自己选择证据”能提高准确率；可以确定的只是，它没有带来损失，并且提供了上一小节所述的得分。
+表~\ref{tab:ob-infer} 对同一组模型参数比较了不同的推理方式。对 \ours{}，读—选—判比只读 BM25 前 16 句的单遍推理高 \ptwo{R/strict/compare/ours_vs_ours@bm25/diff_mean}（RAWFC）与 \ptwo{L/strict/compare/ours_vs_ours@bm25/diff_mean}（LIAR-RAW）个点，两个差值都没有达到显著水平；把读入候选池的各次预测直接取平均、不做选择，与读—选—判的差别也在 1 个点上下，同样不显著。对没有打分头的 LoRA-LLM + 证据，读完候选池取平均只带来不到 1 个点的变化。消融实验（\ref{sec:ob-ablation}~节）给出了同样的信息：去掉打分头、退回单遍推理，准确率并不降低。因此，现有结果不支持“由模型自己选择证据能提高准确率”；打分头的作用在于上一小节所述的得分，而不在于准确率。
 
 \subsubsection{证据上限}
-表~\ref{tab:ob-infer} 中标有 $\S$ 的两行在测试时直接用银标证据标签选句。它没有带来提升：\ours{} 在 RAWFC 上为 \ptwo{R/strict/methods/ours/test@oracle/macf1/mean}（默认推理为 \ptwo{R/strict/methods/ours/test/macf1/mean}），LoRA-LLM + 证据为 \ptwo{R/strict/methods/lora_ev/test@oracle/macf1/mean}（默认为 \ptwo{R/strict/methods/lora_ev/test/macf1/mean}），LIAR-RAW 上同样如此。这是一个值得注意的否定性结果：在这两个数据集上，把更多带银标标签的句子送给验证器并不能提高判断的准确率。银标标签由句子与核查结论文本的相似度得到，它衡量的是“像不像核查文章”，与“对判断是否有用”并不等同；进一步提高证据选择与银标标签的一致程度，看来不是提升准确率的方向。
+表~\ref{tab:ob-infer} 中标有 $\S$ 的两行在测试时直接用银标证据标签选句。它没有带来可以测出的提升：\ours{} 在 RAWFC 上为 \ptwo{R/strict/methods/ours/test@oracle/macf1/mean}（默认推理为 \ptwo{R/strict/methods/ours/test/macf1/mean}），LoRA-LLM + 证据为 \ptwo{R/strict/methods/lora_ev/test@oracle/macf1/mean}（默认为 \ptwo{R/strict/methods/lora_ev/test/macf1/mean}），LIAR-RAW 上同样如此。这是一个值得注意的否定性结果：在这两个数据集上，把更多带银标标签的句子送给验证器并不能提高判断的准确率。银标标签由句子与核查结论文本的相似度得到，它衡量的是“像不像核查文章”，与“对判断是否有用”并不等同；进一步提高证据选择与银标标签的一致程度，看来不是提升准确率的方向。
 
 \subsection{消融实验}\label{sec:ob-ablation}
 
@@ -152,7 +157,13 @@
 \note{相同的 3 个随机种子，$\pm$ 后为种子间的标准差；各列条件的定义见 \ref{sec:ob-conditions}~节。$^{*}$ 表示与完整方法的差异显著。}
 \end{table}
 
-\pending{消融结果：去掉错配证据训练、去掉证据重采样、去掉打分头；错配概率的敏感性}
+表~\ref{tab:ob-ablation} 在 RAWFC 上逐一去掉 \ours{} 的各项设计（3 个种子）。只有 3 个种子、200 条测试声明，表中 2 到 3 个点的差异都达不到显著标准，下面只对达到标准的差异下结论。
+
+\textbf{错配证据训练是稳健性的来源。}去掉它之后，证据来自随机声明与相近声明时的 macro-F1 由 \ptwo{R/strict/ablation/methods/ours/test@swap/mean} 与 \ptwo{R/strict/ablation/methods/ours/test@nearswap/mean} 降到 \ptwo{R/strict/ablation/methods/noswap/test@swap/mean} 与 \ptwo{R/strict/ablation/methods/noswap/test@nearswap/mean}，两个差异都显著；全表中只有这一项设计的去除带来了显著的变化。它在原始测试集上有没有代价则不能确定：去掉之后原始输入下的数值反而高 \ptwo{R/strict/ablation/vs_full/noswap/test/diff_mean} 个点（$p_{\text{样本}}\peq{R/strict/ablation/vs_full/noswap/test/bootstrap/p}$，$p_{\text{种子}}\peq{R/strict/ablation/vs_full/noswap/test/welch_p}$），未达显著水平。稳健性可能是以少量准确率为代价换来的，这一点需要更大的测试集才能确认。
+
+\textbf{其余设计对准确率的作用没有得到证实。}去掉训练证据的重采样，原始输入下低 \aptwo{R/strict/ablation/vs_full/nosample/test/diff_mean} 个点，不显著。去掉证据打分头（同时退回单遍推理）之后，各列的数值与完整方法没有可分辨的差别，有几列还略高；也就是说，在保留重采样与错配证据训练的前提下，打分头与读—选—判推理对准确率和稳健性都不是必需的。它的价值在于提供证据得分与可用性得分（\ref{sec:ob-evidence}~节、\ref{sec:ob-gate}~节），代价是 4 倍的推理开销。去掉解释目标的一行即不使用解释目标的版本，见 \ref{sec:ob-explain-results}~节。
+
+\pending{错配概率由 0.15 提高到 0.30 的结果}
 
 \subsection{解释目标}\label{sec:ob-explain-results}
 
@@ -163,7 +174,14 @@
 \note{两个版本使用相同的随机种子（RAWFC 5 个，LIAR-RAW 3 个）。“随机声明”为证据来自随机声明的测试条件。取舍只依据“验证”两列。$^{*}$ 表示差异显著。}
 \end{table}
 
-\pending{解释目标的判定结果、两个版本的比较、生成说明的质量}
+\subsubsection{判定结果}
+按 \ref{sec:ob-setup}~节的规则，使用解释目标的版本在验证集上的 macro-F1 比不使用的版本在 RAWFC 上高 \ptwo{D/val_delta/RAWFC} 个点，在 LIAR-RAW 上低 \aptwo{D/val_delta/LIAR-RAW} 个点，按验证集声明数加权平均为 \dptwo{D/score} 个点。差值为正，因此最终的方法采用解释目标。需要强调的是，这一差值极小，远在随机种子间的波动之内（表~\ref{tab:ob-explain} 中验证集的标准差在 1 到 2 个点）；规则是事先固定的，我们照此执行，但这一判定应当读作“两个版本在验证集上没有差别”，而不是“解释目标有益”。
+
+\subsubsection{两个版本的比较}
+测试集上的情况相同（表~\ref{tab:ob-explain}）。使用解释目标后，RAWFC 上的 macro-F1 变化 \dptwo{R/strict/explain/compare/test/diff_mean} 个点，LIAR-RAW 上变化 \dptwo{L/strict/explain/compare/test/diff_mean} 个点，都不显著。证据来自随机声明时，RAWFC 上高 \ptwo{R/strict/explain/compare/test@swap/diff_mean} 个点（通过了对测试样本的检验，没有通过对种子的检验），LIAR-RAW 上没有差别。REFLEX\citep{kong2026reflex}报告，在不给证据的设定下，以“等级加解释”为微调目标明显优于只以等级为目标；在本章读入证据、并且只把解释作为辅助损失的设定下，我们没有观察到这样的收益。一个可能的原因是，核查结论文本所能提供的信息，有相当一部分已经由检索到的证据提供了。解释目标使训练时间增加约一成。
+
+\subsubsection{生成的说明}
+使用解释目标的模型可以在给出等级之后生成一段说明。以结论片段为参考，生成的说明在 RAWFC 上的 ROUGE-1 与 ROUGE-L 为 \pone{R/strict/explain/justify/rouge_conclusion_rouge1/mean} 与 \pone{R/strict/explain/justify/rouge_conclusion_rougeL/mean}，在 LIAR-RAW 上为 \pone{L/strict/explain/justify/rouge_conclusion_rouge1/mean} 与 \pone{L/strict/explain/justify/rouge_conclusion_rougeL/mean}，平均长度约 40 个词。这些数值不高。附录~\ref{app:ob-cases} 的样例显示，生成的说明读起来通顺，也大体针对声明的要点，但其中常有检索到的证据并不支持的细节；例如 LIAR-RAW 的两条样例都以“The ad says”开头，而输入中没有任何信息表明声明出自一则广告，这是从 PolitiFact 的行文习惯中学来的套话。这正是 \ref{sec:ob-explain}~节预计的失败方式。我们没有对说明的忠实性做人工评估，因此不把“可解释”列为本章方法的贡献。
 
 \subsection{基于可用性得分的回退}\label{sec:ob-gate}
 
@@ -171,7 +189,7 @@
 \centering\small
 \caption{基于可用性得分的回退（macro-F1，\%）}\label{tab:ob-gate}
 \fittable{gen/ob_tables/gate.tex}
-\note{阈值为验证集上可用性得分的 5\% 分位数；被回退的声明改用相同随机种子的闭卷 LoRA-LLM 的预测。LIAR-RAW 上后三列在 400 条的子集上评估。$^{*}$ 表示与不回退的差异显著。}
+\note{阈值为验证集上可用性得分的 5\% 分位数；被回退的声明改用相同随机种子的闭卷 LoRA-LLM 的预测。全部随机种子的均值；LIAR-RAW 上后三列在 400 条的子集上评估。$^{*}$ 表示与不回退的差异显著。}
 \end{table}
 
 \begin{figure}[htbp]
@@ -181,7 +199,11 @@
 \note{测试集，多个随机种子的平均。}
 \end{figure}
 
-\pending{回退的结果（需要全部种子的可用性得分）}
+图~\ref{fig:ob-usable} 给出可用性得分在三种候选池下的分布，表~\ref{tab:ob-gate} 给出按验证集 5\% 分位数回退的结果。
+
+在 RAWFC 上，三种候选池的得分分布几乎不重叠。证据来自随机声明或相近声明时，\pone{R/strict/gate/q/0.05/test@swap/flagged/mean}\% 与 \pone{R/strict/gate/q/0.05/test@nearswap/flagged/mean}\% 的声明被回退，macro-F1 由 \ptwo{R/strict/gate/q/0.05/test@swap/plain/mean} 与 \ptwo{R/strict/gate/q/0.05/test@nearswap/plain/mean} 回到 \ptwo{R/strict/gate/q/0.05/test@swap/gated/mean} 与 \ptwo{R/strict/gate/q/0.05/test@nearswap/gated/mean}，即闭卷 LoRA-LLM 的水平（\ptwo{R/strict/gate/q/0.05/test@swap/closed/mean}）。代价是原始输入下有 \pone{R/strict/gate/q/0.05/test/flagged/mean}\% 的声明被回退，macro-F1 低 \aptwo{R/strict/gate/q/0.05/test/vs_plain/diff_mean} 个点。这些变化的方向符合预期，但幅度都不大，没有一项达到显著标准：不回退时 \ours{} 在错配证据下本来就已接近闭卷水平。回退的意义主要在于它给出了一个保证——只要可用性得分识别出证据不可用，输出就不会比闭卷模型差——而不在于数值上的提升。阈值取 1\% 或 10\% 分位数时结论相同；取 20\% 时，原始输入下的代价增加到约 2 个点。
+
+在 LIAR-RAW 上，回退的作用有限。可用性得分对相近声明的证据区分得不好（\ref{sec:ob-evidence}~节），此时只有 \pone{L/strict/gate/q/0.05/test@nearswap/flagged/mean}\% 的声明被回退；证据来自随机声明时有 \pone{L/strict/gate/q/0.05/test@swap/flagged/mean}\% 被回退，macro-F1 由 \ptwo{L/strict/gate/q/0.05/test@swap/plain/mean} 升到 \ptwo{L/strict/gate/q/0.05/test@swap/gated/mean}，差异不显著。
 
 \subsection{多种子集成、跨数据集与骨干模型}\label{sec:ob-more}
 
@@ -199,6 +221,14 @@
 \note{箭头左侧为训练数据集，右侧为测试数据集；LIAR-RAW 的六个等级两两合并为三级。参照行为在目标数据集上训练的同一方法（LIAR-RAW 上把六分类的输出合并为三级后计算）。}
 \end{table}
 
+\subsubsection{多种子集成}
+把同一方法各随机种子的模型输出的类别概率取平均（表~\ref{tab:ob-ensemble}），\ours{} 在 RAWFC 上由 \ptwo{R/strict/methods/ours/test/macf1/mean} 升到 \ptwo{R/strict/ensemble/methods/ours/macf1}，在 LIAR-RAW 上由 \ptwo{L/strict/methods/ours/test/macf1/mean} 升到 \ptwo{L/strict/ensemble/methods/ours/macf1}；LoRA-LLM + 证据的集成为 \ptwo{R/strict/ensemble/methods/lora_ev/macf1} 与 \ptwo{L/strict/ensemble/methods/lora_ev/macf1}。\ours{} 从集成中得到的提升更大，这与它在每一轮更换训练证据、不同种子的模型差异更大是一致的；但集成之间的差距同样没有通过对测试样本的检验（$p_{\text{样本}}\peq{R/strict/ensemble/compare/ours_vs_lora_ev/bootstrap/p}$ 与 $\peq{L/strict/ensemble/compare/ours_vs_lora_ev/bootstrap/p}$）。
+
+\subsubsection{跨数据集}
+表~\ref{tab:ob-transfer} 把在一个数据集上训练的模型直接用于另一个数据集。两个方向上都有明显的损失：在 RAWFC 上训练、在 LIAR-RAW 上测试时，两种方法的三分类 macro-F1 为 \ptwo{R/transfer/lora_ev/macf1/mean} 与 \ptwo{R/transfer/ours/macf1/mean}，比在 LIAR-RAW 上训练的模型低十几个点；反方向为 \ptwo{L/transfer/lora_ev/macf1/mean} 与 \ptwo{L/transfer/ours/macf1/mean}，比在 RAWFC 上训练低 7 个点左右。两家核查机构的选题与评级尺度不同，在一家的数据上学到的尺度不能直接用于另一家。\ours{} 与 LoRA-LLM + 证据在跨数据集时互有高低，种子间的标准差达 3 个点，看不出一致的差别。
+
+\subsubsection{更换骨干模型}
+
 \begin{table}[htbp]
 \centering\small
 \caption{更换骨干模型后的结果（RAWFC，macro-F1，\%）}\label{tab:ob-llm2}
@@ -206,7 +236,7 @@
 \note{Llama-2-7B 为 3 个随机种子，Qwen2.5-7B 为 5 个；“相近声明”“随机声明”为证据受控的测试条件。}
 \end{table}
 
-\pending{集成、跨数据集与更换骨干模型的结果}
+\pending{更换骨干模型的结果}
 
 \subsection{计算开销}\label{sec:ob-cost}
 
@@ -217,12 +247,21 @@
 \note{单张 RTX 3090。训练时间为单个随机种子的平均值，包含每轮结束后在验证集上的评估；推理的词元数为每条声明各次前向计算的输入之和。}
 \end{table}
 
-\pending{开销}
+表~\ref{tab:ob-cost} 给出开销。带证据的输入约含 840 个词元，是闭卷输入的 8 倍多，训练时间相应地由十分钟量级增加到一个半小时（RAWFC）与四个多小时（LIAR-RAW）。\ours{} 的训练比 LoRA-LLM + 证据慢约五分之一，多出的时间来自解释目标的额外词元与每轮验证时的读—选—判推理。推理时 \ours{} 需要 4 次前向计算，每条声明的输入词元数约为单遍推理的 4 倍；不生成说明时没有任何解码开销。全部方法的显存峰值都在 24GB 以内。与表~\ref{tab:ob-published} 中为每条声明多次调用商用 LLM 接口的方法相比，这一开销是低的；与单遍推理相比，它换来的是证据得分，而不是准确率（\ref{sec:ob-ablation}~节）。
 
 \section{讨论与局限}\label{sec:ob-discussion}
 
-\pending{讨论与局限}
+\subsubsection{本章的结论在多大程度上可靠}
+本章得到显著性支持的结论有四条：证据提高了微调 LLM 的准确率；在 LIAR-RAW 上，被标记的报道无论只在测试时出现还是同时用于训练，都显著抬高了结果；在 RAWFC 上，直接读入检索结果的验证器在证据不属于该声明时会高置信度地判假，错配证据训练消除了这一行为；LoRA 微调的 LLM 在 LIAR-RAW 上优于读入同样证据的编码器。没有得到支持的有三条：\ours{} 在标准测试集上的提升、读—选—判推理对准确率的作用、解释目标的作用。本章开头提出的第三个问题——一个验证器能否既用好证据、又不被无关证据误导——因此只得到了部分肯定的回答：在 RAWFC 上可以，代价可能是少量准确率；在 LIAR-RAW 上，问题本身就不突出，方法也没有显示出作用。
+
+\subsubsection{局限}
+（1）\emph{数据规模。}RAWFC 的测试集只有 200 条声明，对测试样本的检验只能分辨 5 个点以上的差异；该数据集上未达显著的结果，既可能是没有差别，也可能是检验的功效不足。（2）\emph{审计是启发式的。}严格协议只去掉了规则能够识别的报道；数据集没有提供报道的发布时间，我们无法检查报道是否晚于核查文章。只读证据的对照表明，剩余的报道仍然携带与标签相关的信息。（3）\emph{错配条件是人为构造的。}随机声明与相近声明的证据是检索失败的两种极端形式，真实的检索错误（例如报道针对的是同一事件的另一个说法）介于两者之间；LIAR-RAW 上可用性得分对相近声明的区分能力有限，说明方法对这类更细微的错配并不可靠。（4）\emph{闭卷回退本身不可靠。}证据不可用时，方法退回到只凭声明的判断，而第~\ref{ch:clara}~章表明这种判断主要依赖文风。更合理的做法是在这种情况下拒绝作答，但这两个数据集没有“证据不足”这一类别，无法评估。（5）\emph{证据与标签的对应是弱的。}银标证据标签来自与核查结论文本的相似度；按它选句不能提高准确率，说明它并不是“有用证据”的好的代理。（6）\emph{只有英文数据与两个 7B 模型。}结论能否推广到其他语言、其他领域与更大的模型，没有验证。（7）\emph{说明的忠实性没有评估。}
+
+\subsubsection{对后续工作的启示}
+在这两个数据集上，方法之间 1 到 2 个点的差距与随机种子的波动、证据协议的选择带来的差别处于同一量级。在这样的条件下继续比较标准准确率，区分度是不够的；报告多个随机种子与两种协议下的结果，并考察证据受控条件下的行为，能够提供更多的信息。
 
 \section{本章小结}\label{sec:ob-summary}
 
-\pending{本章小结}
+本章研究了开卷条件下的声明验证。在数据层面，对 RAWFC 与 LIAR-RAW 的原始报道做了来源审计，发现约两成的声明带有可能泄漏核查结论的报道，LIAR-RAW 的报道中还混有数据集本身的副本；据此定义了严格协议，并量化了这些报道对结果的影响。在方法层面，提出了证据自筛选验证方法 \ours{}：一个 LoRA 微调的 LLM 在判断真伪的同时为证据句打分，训练时重采样证据并混入错配的证据，推理时先读、再选、后判。在评测层面，设计了一组证据受控的测试条件。
+
+实验表明：检索到的证据使微调 LLM 的 macro-F1 在 RAWFC 上提高约 10 个点、在 LIAR-RAW 上提高不到 3 个点；\ours{} 在标准测试集上与直接读入检索结果的 LoRA-LLM 没有显著差别，与已发表的使用开源模型的方法处于同一水平；它的作用体现在证据不可用的时候——在 RAWFC 上，直接读入检索结果的验证器会把近九成的声明判为假，\ours{} 则退回到接近闭卷的水平，并给出能够识别这种情形的可用性得分。这一稳健性来自错配证据训练；证据打分头、读—选—判推理与解释目标对准确率的作用没有得到证实。在 LIAR-RAW 上，是否使用被标记的报道所带来的差别，超过了本章各项方法设计带来的差别。

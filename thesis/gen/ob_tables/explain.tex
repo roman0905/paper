@@ -1,0 +1,12 @@
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{RAWFC} & \multicolumn{3}{c}{LIAR-RAW} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & 验证 & 测试 & 随机声明 & 验证 & 测试 & 随机声明 \\
+\midrule
+不使用解释目标 & 65.22\pmstd{2.34} & 64.35\pmstd{0.76} & 47.24\pmstd{5.13} & 33.79\pmstd{2.12} & 32.87\pmstd{0.56} & 26.66\pmstd{1.81} \\
+使用解释目标 & 65.87\pmstd{1.14} & 64.33\pmstd{1.16} & 50.16\pmstd{4.12} & 33.76\pmstd{1.12} & 33.66\pmstd{0.25} & 26.54\pmstd{1.21} \\
+\midrule
+差值（使用 $-$ 不使用） & +0.65 & $-$0.03 & +2.92 & $-$0.03 & +0.79 & $-$0.12 \\
+\bottomrule
+\end{tabular}

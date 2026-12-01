@@ -1,0 +1,60 @@
+\noindent\textbf{样例 1}（RAWFC；标签：half true；预测：half true，概率 0.61）\par
+{\small\begin{quote}\textbf{声明：}On 1 September 2017, a new law will come into force in Texas, making it harder for consumers to get paid for property insurance claims related to weather.\end{quote}}
+{\small\begin{tabularx}{\linewidth}{@{}ccX@{}}
+\toprule
+得分 & 银标 & 证据句（来源） \\
+\midrule
+0.87 & 是 & Because the provision of HB 1774 mainly deal with insurance-related lawsuit (not claim), the only way to preserve your right under the old law be to file a lawsuit allege wrongful denial, underpayment, or delay in payment of your insurance claim before September 1, 2017.（armstronglee.com） \\
+0.85 & 是 & In the face of the bad flooding event in Houston ’ s history, countless social medium rumor have appear regard House Bill 1774, a new law in Texas will take effect on September 1, 2017.（armstronglee.com） \\
+0.85 & 是 & Specifically: Unfortunately, this new portion of the law apply to all “ action ” (a distinguish from “ claim ”) file after September 1, 2017—meaning that unless insured have already give the required write notice and be ready to file a lawsuit—the new law will ...（cokinoslaw.com） \\
+0.83 & 是 & If, however, you be able to do so safely, file your claim in write before Friday, September 1, 2017, may allow a great damage recovery if your insurer wrongfully deny, underpays, or delay payment on your claim.（armstronglee.com） \\
+0.78 & 是 & Lawyers and consumer advocate, however, say the new law will severely limit homeowner ' ability to hold insurance company accountable when they take month or year to pay for a claim, underpay or wrongfully deny legitimate claim.（dallasnews.com） \\
+\bottomrule
+\end{tabularx}}
+{\small\begin{quote}\textbf{模型生成的说明：}The new law does not affect the amount of money that insurers must pay out for covered losses. It also does not affect the duty of insurers to act in good faith and in a fair manner toward policyholders.\end{quote}}
+\par\medskip
+\noindent\textbf{样例 2}（RAWFC；标签：half true；预测：half true，概率 0.63）\par
+{\small\begin{quote}\textbf{声明：}A Harvard study proved that Apple purposely slows down its older model iPhones to coincide with device releases and to boost sales of new models.\end{quote}}
+{\small\begin{tabularx}{\linewidth}{@{}ccX@{}}
+\toprule
+得分 & 银标 & 证据句（来源） \\
+\midrule
+0.97 & 是 & While Apple have refuse to acknowledge that it engage in planned obsolescence, a Harvard University study find that some iOS upgrade have slow down the processor speed of old iPhone model, but not for the explicit purpose of drive new iPhone sale.（investopedia.com） \\
+0.94 & 是 & A new study be back up long held suspicion that Apple slow down old model of it iPhones to encourage user to buy a new release.（dailymail.co.uk） \\
+0.94 & 是 & iOS upgrade cause old iPhones to slow down It appear that this slowdown practice might not be a one-time glitch, but a longstanding “ plan obsolescence ” tactic allegedly employ by Apple to prompt consumer to replace their device earlier than otherwise necessary, to coincide ...（forbes.com） \\
+0.88 & 是 & apple iphone study | laura trucco iphone study | iphone slow google search studyapple iphone study | laura trucco iphone study | iphone slow google search study Some consumer have long suspect that Apple purposely slow older-model iPhones to drive sale of it new release.（zehllaw.com） \\
+0.86 & 是 & 'If you want to keep your iPhone run at the same pace do not do the software upgrade that come out within six month of a new iPhone release, ' Last year, Catherine Rampell, also write in the New York Times, raise concern that Apple ...（dailymail.co.uk） \\
+\bottomrule
+\end{tabularx}}
+{\small\begin{quote}\textbf{模型生成的说明：}In other words, the study did not prove that Apple was intentionally slowing down older iPhones to sell more new ones. Instead, it showed that the number of searches for “iPhone slow” increased after the release of new iPhone models. This is a very different conclusion than the one that was reported in the media.\end{quote}}
+\par\medskip
+\noindent\textbf{样例 3}（LIAR-RAW；标签：half true；预测：false，概率 0.31）\par
+{\small\begin{quote}\textbf{声明：}Muslim nations did not call out the people who celebrated the 9/11 attacks.\end{quote}}
+{\small\begin{tabularx}{\linewidth}{@{}ccX@{}}
+\toprule
+得分 & 银标 & 证据句（来源） \\
+\midrule
+0.34 & 是 & 6061 Muslim world and Middle East [edit] Almost all Muslim political and religious leader condemn the attack.（en.wikipedia.org） \\
+0.15 & 否 & Muslims be among the thousand of victim of the 9/11 attack perpetrate by hijacker from Egypt, Lebanon, Saudi Arabia, and the United Arab Emirates.（cfr.org） \\
+0.11 & 否 & (I tell them) make sure you stand up and you vocalize your concern about thing that be displease to you when people inaccurately represent who we be a Muslim people, Ali say.（freep.com） \\
+0.07 & 是 & And for the most part, the public agree with the president -- the Pew Research Center find that 59\% of people have favorable view of Muslim-Americans follow the attack, although 40\% of the public believe that the terrorist be motivate at least in part by ...（abcnews.go.com） \\
+0.07 & 否 & However, in a few case celebration of the attack be also report, not verify in body and some group and individualswho?.（en.wikipedia.org） \\
+\bottomrule
+\end{tabularx}}
+{\small\begin{quote}\textbf{模型生成的说明：}The ad says "Muslim nations did not call out the people who celebrated the 9/11 attacks." The ad is correct that there were some Muslim nations that did not condemn the attacks. But it ignores the fact that almost every Muslim nation condemned the attacks.\end{quote}}
+\par\medskip
+\noindent\textbf{样例 4}（LIAR-RAW；标签：pants on fire；预测：pants on fire，概率 0.50）\par
+{\small\begin{quote}\textbf{声明：}Obama used \$20 million in federal money to emmigrate (sic) Hamas Refugees to the USA.\end{quote}}
+{\small\begin{tabularx}{\linewidth}{@{}ccX@{}}
+\toprule
+得分 & 银标 & 证据句（来源） \\
+\midrule
+0.14 & 否 & The Attorney General may not parole into the United States an alien who be a refugee unless the Attorney General determine that compel reason in the public interest with respect to that particular alien require that the alien be parole into the United States rather ...（law.cornell.edu） \\
+0.10 & 否 & Obama have approve \$20 million in emergency food and medical assistance for Gaza.（voanews.com） \\
+0.04 & 否 & Obamas action expand that program, and protect other group, use a similar rationale.（pewresearch.org） \\
+0.03 & 否 & (vi) “ Terrorist organization ” definedAs use in this section, the term “ terrorist organization ” mean an organization— designate under section 1189 of this title; otherwise designate, upon publication in the Federal Register, by the Secretary of State in consultation with or upon the ...（law.cornell.edu） \\
+0.02 & 否 & (G) Recruitment or use of child soldier Any alien who have engage in the recruitment or use of child soldier in violation of section 2442 of title 18 be inadmissible.（law.cornell.edu） \\
+\bottomrule
+\end{tabularx}}
+{\small\begin{quote}\textbf{模型生成的说明：}The ad says Obama "used \$20 million in federal money to emmigrate (sic) Hamas refugees to the USA." The ad is based on a misreading of a report about the U.S. government’s response to the Gaza crisis. The report does not say that the U.S. government has sent Hamas refugees to the United States.\end{quote}}
+\par\medskip
